@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <title>Juhannuslaskuri</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: white;
+            background: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUQEhIVFhUVFRUVFRUVFRUVFRUVFRUWFhUVFRUYHSggGBolHRUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy0lICUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAOEA4QMBIgACEQEDEQH/xAAbAAEAAgMBAQAAAAAAAAAAAAAABQYBAwQCB//EADwQAAEDAgMFBQYEBwAAAAAAAAEAAgMEEQUSITEGEyJBUWFxgZEUMqGxwdHwQlLh8RRCYoKS4vEkQ1Nzk7L/xAAaAQEAAwEBAQAAAAAAAAAAAAAAAQIDBAUG/8QALREAAgIBAwMCBQMFAAAAAAAAAAECEQMhEjEEE0FRImFxgZGx8AUjMqHB0f/aAAwDAQACEQMRAD8A9zREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQBERAEREAREQH/2Q==') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: 40px;
+            margin-bottom: 40px;
+        }
+
+        #laskuri {
+            font-size: 60px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay">
+    <h1>Nakkin naama kokee kovia</h1>
+    <div id="laskuri"></div>
+</div>
+
+<script>
+function paivitaLaskuri() {
+    const nyt = new Date();
+    const vuosi = nyt.getFullYear();
+
+    let juhannus = new Date(vuosi, 5, 20);
+    while (juhannus.getDay() !== 6) {
+        juhannus.setDate(juhannus.getDate() + 1);
+    }
+
+    if (nyt > juhannus) {
+        juhannus = new Date(vuosi + 1, 5, 20);
+        while (juhannus.getDay() !== 6) {
+            juhannus.setDate(juhannus.getDate() + 1);
+        }
+    }
+
+    const ero = juhannus - nyt;
+
+    const paivat = Math.floor(ero / (1000 * 60 * 60 * 24));
+    const tunnit = Math.floor((ero / (1000 * 60 * 60)) % 24);
+    const minuutit = Math.floor((ero / (1000 * 60)) % 60);
+    const sekunnit = Math.floor((ero / 1000) % 60);
+
+    document.getElementById("laskuri").innerHTML =
+        paivat + " päivää " +
+        tunnit + "h " +
+        minuutit + "m " +
+        sekunnit + "s";
+}
+
+setInterval(paivitaLaskuri, 1000);
+paivitaLaskuri();
+</script>
+
+</body>
+</html>
